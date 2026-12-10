@@ -25,6 +25,22 @@ document.getElementById("modalroot").innerHTML=`<div class="modalbg" onclick="if
 function closeModal(){document.getElementById("modalroot").innerHTML=""}
 function submitForm(e,k){e.preventDefault();let v=id=>document.getElementById(id)?.value||"";if(k==="login"){toast("Connexion non activée dans ce prototype.");closeModal();return}if(k==="register"){let p={name:v("name"),email:v("email"),country:v("country"),role:v("role")};localStorage.setItem("gpl_profile",JSON.stringify(p));toast("Profil de démonstration enregistré sur cet appareil.");closeModal();page("dashboard");return}let x={type:k==="offer"?"Offre illustrative":"Demande illustrative",title:v("title"),country:v("country"),amount:+v("amount"),currency:v("currency"),duration:v("duration"),desc:v("desc"),local:true};data.unshift(x);localStorage.setItem("gpl_demo",JSON.stringify(data));closeModal();toast("Publication de démonstration ajoutée.");page("offers")}
 function dash(){let p=JSON.parse(localStorage.getItem("gpl_profile")||"null");document.getElementById("profile").textContent=p?`${p.name} · ${p.email} · ${p.country} · ${p.role}`:"Aucun profil de démonstration enregistré.";document.getElementById("mine").innerHTML=data.filter(x=>x.local).map(x=>`<p>${safe(x.title)} — ${x.amount} ${safe(x.currency)}</p>`).join("")||"Aucune publication locale."}
-function translatePage(){let l=document.getElementById("lang").value;document.querySelectorAll("[data-"+l+"]").forEach(el=>el.textContent=el.getAttribute("data-"+l))}
+function applyLanguage(l){
+if(!["fr","en","de","es"].includes(l))l="fr";
+document.getElementById("lang").value=l;
+document.documentElement.lang=l;
+document.querySelectorAll("[data-"+l+"]").forEach(el=>el.textContent=el.getAttribute("data-"+l));
+}
+function translatePage(){
+let l=document.getElementById("lang").value;
+applyLanguage(l);
+localStorage.setItem("gpl_lang",l);
+}
+let savedLang=localStorage.getItem("gpl_lang");
+let browserLang=(navigator.language||"fr").toLowerCase().split("-")[0];
+let initialLang=["fr","en","de","es"].includes(savedLang)
+?savedLang
+:(["fr","en","de","es"].includes(browserLang)?browserLang:"fr");
+applyLanguage(initialLang);
 try{let old=JSON.parse(localStorage.getItem("gpl_demo")||"null");if(old)data=old}catch(e){}render();
 </script></body></html>
