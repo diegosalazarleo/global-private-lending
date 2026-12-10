@@ -7,10 +7,54 @@
 <main><section id="home"><div class="hero"><div style="color:#ffd36c;font-weight:bold;letter-spacing:1px">RÉSEAU INTERNATIONAL DE MISE EN RELATION</div><h1 data-fr="Connecter les prêteurs et les emprunteurs dans le monde entier" data-en="Connecting lenders and borrowers worldwide" data-de="Kreditgeber und Kreditnehmer weltweit verbinden" data-es="Conectamos prestamistas y prestatarios en todo el mundo">Connecter les prêteurs et les emprunteurs dans le monde entier</h1><p data-fr="Une plateforme de mise en relation pour présenter des besoins de financement et découvrir des opportunités, dans un cadre transparent." data-en="A matchmaking platform to present funding needs and discover opportunities transparently." data-de="Eine Vermittlungsplattform, um Finanzierungsbedarf vorzustellen und Möglichkeiten transparent zu entdecken." data-es="Una plataforma de contacto para presentar necesidades de financiación y descubrir oportunidades con transparencia.">Une plateforme de mise en relation pour présenter des besoins de financement et découvrir des opportunités, dans un cadre transparent.</p><div class="actions"><button class="btn gold" onclick="modal('borrow')" data-fr="Je recherche un financement" data-en="I am looking for financing" data-de="Ich suche eine Finanzierung" data-es="Busco financiación">Je recherche un financement</button>
 
 <button class="btn outline" onclick="modal('offer')" data-fr="Je souhaite financer un projet" data-en="I want to finance a project" data-de="Ich möchte ein Projekt finanzieren" data-es="Quiero financiar un proyecto">Je souhaite financer un projet</button></div></div>
-<div class="notice"><b>Information importante :</b> ce prototype présente un projet de mise en relation. La plateforme n'accorde pas de crédit, ne garantit aucun financement et ne reçoit ni ne conserve les fonds. Aucun service réel ne doit être activé avant les vérifications juridiques et techniques dans chaque pays.</div>
-<h2>Une mise en relation plus claire</h2><div class="grid"><article class="card"><h3>🌍 Portée internationale</h3><p class="muted">Interface prévue pour plusieurs pays, langues et devises : EUR, USD et GBP.</p></article><article class="card"><h3>◇ Transparence</h3><p class="muted">Les conditions proposées doivent être présentées clairement par les utilisateurs.</p></article><article class="card"><h3>⌑ Sécurité et prudence</h3><p class="muted">Des contrôles et mécanismes de signalement devront être activés avant le lancement réel.</p></article></div>
-<h2 id="how" style="margin-top:32px">Comment ça marche ?</h2><div class="steps"><div class="step"><div class="num">1</div><b>Créez votre compte</b><p class="muted">Choisissez votre profil utilisateur.</p></div><div class="step"><div class="num">2</div><b>Publiez ou recherchez</b><p class="muted">Présentez une demande ou une offre.</p></div><div class="step"><div class="num">3</div><b>Échangez</b><p class="muted">Discutez des conditions et vérifiez les informations.</p></div><div class="step"><div class="num">4</div><b>Décidez en connaissance de cause</b><p class="muted">Les décisions et contrats restent entre les parties.</p></div></div></section>
-<section id="offers" class="hidden"><h2>Demandes et opportunités de financement</h2><p class="muted">Exemples fictifs pour tester l'interface — aucune offre réelle n'est confirmée.</p><div class="toolbar"><input id="query" placeholder="Rechercher par pays ou description" oninput="render()"><select id="curr" onchange="render()"><option value="">Toutes les devises</option><option>EUR</option><option>USD</option><option>GBP</option></select><button class="btn gold" onclick="modal('borrow')">Déposer une demande</button></div><div id="list" class="listing"></div></section>
+
+<div class="notice"><b data-fr="Information importante :" data-en="Important information:" data-de="Wichtiger Hinweis:" data-es="Información importante:">Information importante :</b> <span data-fr="Ce prototype présente un projet de mise en relation. La plateforme n'accorde pas de crédit, ne garantit aucun financement et ne reçoit ni ne conserve les fonds. Aucun service réel ne doit être activé avant les vérifications juridiques et techniques dans chaque pays." data-en="This prototype presents a matchmaking project. The platform does not grant loans, guarantee financing, or receive or hold funds. No real service should be activated before legal and technical checks in each country." data-de="Dieser Prototyp stellt ein Vermittlungsprojekt vor. Die Plattform vergibt keine Kredite, garantiert keine Finanzierung und nimmt keine Gelder entgegen oder verwahrt sie. Kein echter Dienst darf vor den rechtlichen und technischen Prüfungen in jedem Land aktiviert werden." data-es="Este prototipo presenta un proyecto de intermediación. La plataforma no concede préstamos, no garantiza financiación ni recibe o conserva fondos. No debe activarse ningún servicio real antes de realizar las verificaciones legales y técnicas en cada país.">Ce prototype présente un projet de mise en relation. La plateforme n'accorde pas de crédit, ne garantit aucun financement et ne reçoit ni ne conserve les fonds. Aucun service réel ne doit être activé avant les vérifications juridiques et techniques dans chaque pays.</span></div>
+
+<h2 data-fr="Une mise en relation plus claire" data-en="Clearer connections" data-de="Eine klarere Vermittlung" data-es="Una conexión más clara">Une mise en relation plus claire</h2>
+
+<div class="grid">
+<article class="card">
+<h3 data-fr="🌍 Portée internationale" data-en="🌍 International reach" data-de="🌍 Internationale Reichweite" data-es="🌍 Alcance internacional">🌍 Portée internationale</h3>
+<p class="muted" data-fr="Interface prévue pour plusieurs pays, langues et devises : EUR, USD et GBP." data-en="Interface designed for multiple countries, languages and currencies: EUR, USD and GBP." data-de="Benutzeroberfläche für mehrere Länder, Sprachen und Währungen: EUR, USD und GBP." data-es="Interfaz diseñada para varios países, idiomas y divisas: EUR, USD y GBP.">Interface prévue pour plusieurs pays, langues et devises : EUR, USD et GBP.</p>
+</article>
+<article class="card">
+<h3 data-fr="◇ Transparence" data-en="◇ Transparency" data-de="◇ Transparenz" data-es="◇ Transparencia">◇ Transparence</h3>
+<p class="muted" data-fr="Les conditions proposées doivent être présentées clairement par les utilisateurs." data-en="Proposed terms must be clearly presented by users." data-de="Die vorgeschlagenen Bedingungen müssen von den Nutzern klar dargestellt werden." data-es="Los usuarios deben presentar claramente las condiciones propuestas.">Les conditions proposées doivent être présentées clairement par les utilisateurs.</p>
+</article>
+<article class="card">
+<h3 data-fr="⌑ Sécurité et prudence" data-en="⌑ Safety and caution" data-de="⌑ Sicherheit und Vorsicht" data-es="⌑ Seguridad y precaución">⌑ Sécurité et prudence</h3>
+<p class="muted" data-fr="Des contrôles et mécanismes de signalement devront être activés avant le lancement réel." data-en="Checks and reporting mechanisms must be activated before the actual launch." data-de="Kontrollen und Meldemechanismen müssen vor dem tatsächlichen Start aktiviert werden." data-es="Los controles y mecanismos de denuncia deberán activarse antes del lanzamiento real.">Des contrôles et mécanismes de signalement devront être activés avant le lancement réel.</p>
+</article>
+</div>
+
+
+<div class="steps">
+<div class="step"><div class="num">1</div><b data-fr="Créez votre compte" data-en="Create your account" data-de="Erstellen Sie Ihr Konto" data-es="Crea tu cuenta">Créez votre compte</b><p class="muted" data-fr="Choisissez votre profil utilisateur." data-en="Choose your user profile." data-de="Wählen Sie Ihr Benutzerprofil." data-es="Elige tu perfil de usuario.">Choisissez votre profil utilisateur.</p></div>
+<div class="step"><div class="num">2</div><b data-fr="Publiez ou recherchez" data-en="Post or search" data-de="Veröffentlichen oder suchen" data-es="Publica o busca">Publiez ou recherchez</b><p class="muted" data-fr="Présentez une demande ou une offre." data-en="Submit a request or an offer." data-de="Stellen Sie eine Anfrage oder ein Angebot ein." data-es="Presenta una solicitud o una oferta.">Présentez une demande ou une offre.</p></div>
+<div class="step"><div class="num">3</div><b data-fr="Échangez" data-en="Communicate" data-de="Tauschen Sie sich aus" data-es="Comunícate">Échangez</b><p class="muted" data-fr="Discutez des conditions et vérifiez les informations." data-en="Discuss the terms and verify the information." data-de="Besprechen Sie die Bedingungen und überprüfen Sie die Informationen." data-es="Habla sobre las condiciones y verifica la información.">Discutez des conditions et vérifiez les informations.</p></div>
+<div class="step"><div class="num">4</div><b data-fr="Décidez en connaissance de cause" data-en="Make an informed decision" data-de="Treffen Sie eine fundierte Entscheidung" data-es="Toma una decisión informada">Décidez en connaissance de cause</b><p class="muted" data-fr="Les décisions et contrats restent entre les parties." data-en="Decisions and contracts remain between the parties." data-de="Entscheidungen und Verträge bleiben den Parteien überlassen." data-es="Las decisiones y los contratos quedan entre las partes.">Les décisions et contrats restent entre les parties.</p></div>
+</div>
+</section>
+
+<section id="offers" class="hidden">
+<h2 data-fr="Demandes et opportunités de financement" data-en="Funding requests and opportunities" data-de="Finanzierungsanfragen und Möglichkeiten" data-es="Solicitudes y oportunidades de financiación">Demandes et opportunités de financement</h2>
+
+<p class="muted" data-fr="Exemples fictifs pour tester l'interface — aucune offre réelle n'est confirmée." data-en="Fictional examples for testing the interface — no real offer is confirmed." data-de="Fiktive Beispiele zum Testen der Benutzeroberfläche — kein echtes Angebot ist bestätigt." data-es="Ejemplos ficticios para probar la interfaz: ninguna oferta real está confirmada.">Exemples fictifs pour tester l'interface — aucune offre réelle n'est confirmée.</p>
+
+<div class="toolbar">
+<input id="query" placeholder="Rechercher par pays ou description" data-ph-fr="Rechercher par pays ou description" data-ph-en="Search by country or description" data-ph-de="Nach Land oder Beschreibung suchen" data-ph-es="Buscar por país o descripción" oninput="render()">
+
+<select id="curr" onchange="render()">
+<option value="" data-fr="Toutes les devises" data-en="All currencies" data-de="Alle Währungen" data-es="Todas las divisas">Toutes les devises</option>
+<option>EUR</option><option>USD</option><option>GBP</option>
+</select>
+
+<button class="btn gold" onclick="modal('borrow')" data-fr="Déposer une demande" data-en="Submit a request" data-de="Anfrage einreichen" data-es="Presentar una solicitud">Déposer une demande</button>
+</div>
+
+<div id="list" class="listing"></div>
+</section>
+
 <section id="dashboard" class="hidden"><h2>Mon espace de démonstration</h2><div class="panel"><p id="profile">Aucun profil enregistré.</p><button class="btn" onclick="modal('register')">Créer / modifier mon profil</button></div><div class="panel"><h3>Mes publications</h3><div id="mine"></div></div></section></main>
 <div class="footer"><div class="foot"> <b>GLOBAL PRIVATE LENDING</b><p class="muted" style="color:#cbd5e1">Your Global Partner in Private Lending · Prototype de démonstration · © 2026</p></div></div><div id="modalroot"></div><div id="toastroot"></div>
 <script>
