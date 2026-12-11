@@ -140,25 +140,122 @@ document.getElementById("list").innerHTML=a.map(x=>`
 <small>${t[l].amount}</small>
 </div>
 </article>`).join("")||`<p>${t[l].empty||"No results."}</p>`;
-}let title={login:"Connexion — prototype",register:"Créer un profil — prototype",offer:"Proposer un financement — démo",borrow:"Déposer une demande — démo"}[kind],body="";
-if(kind==="login")body='<label>E-mail</label><input id="email" type="email" required placeholder="vous@exemple.com"><p class="muted">L’authentification réelle nécessite un serveur sécurisé.</p>';
-else if(kind==="register")body='<label>Nom affiché</label><input id="name" required><label>E-mail</label><input id="email" type="email" required><label>Pays</label><input id="country" required><label>Profil</label><select id="role"><option>Emprunteur</option><option>Prêteur</option><option>Les deux</option></select><p class="muted">Ne saisissez aucune pièce d’identité ni donnée bancaire dans ce prototype.</p>';
-else body='<label>Titre</label><input id="title" required placeholder="Décrivez brièvement votre projet"><div class="formgrid"><div><label>Pays</label><input id="country" required></div><div><label>Montant indicatif</label><input id="amount" type="number" min="1" required></div><div><label>Devise</label><select id="currency"><option>EUR</option><option>USD</option><option>GBP</option></select></div><div><label>Durée souhaitée</label><input id="duration" required placeholder="Ex. 24 mois"></div></div><label>Description</label><textarea id="desc" rows="3"></textarea><p class="muted">Publication locale de démonstration uniquement. Aucun prêt ou financement réel n&#39;est proposé ou garanti.</p>';
-document.getElementById("modalroot").innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="close" onclick="closeModal()">✕</button></div><form onsubmit="submitForm(event,'${kind}')">${body}<div class="actions"><button class="btn" type="submit">Valider</button><button class="btn outline" type="button" onclick="closeModal()">Annuler</button></div></form></div></div>`}
+}
+
+
+function modal(kind){
+let l=document.getElementById("lang").value;
+
+let t={
+fr:{
+login:"Connexion — prototype",register:"Créer un profil — prototype",offer:"Proposer un financement — démo",borrow:"Déposer une demande — démo",
+email:"E-mail",name:"Nom affiché",country:"Pays",profile:"Profil",borrower:"Emprunteur",lender:"Prêteur",both:"Les deux",
+title:"Titre",amount:"Montant indicatif",currency:"Devise",duration:"Durée souhaitée",description:"Description",
+project:"Décrivez brièvement votre projet",example:"Ex. 24 mois",
+loginInfo:"L’authentification réelle nécessite un serveur sécurisé.",
+privacy:"Ne saisissez aucune pièce d’identité ni donnée bancaire dans ce prototype.",
+notice:"Publication locale de démonstration uniquement. Aucun prêt ou financement réel n'est proposé ou garanti.",
+validate:"Valider",cancel:"Annuler"
+},
+en:{
+login:"Login — prototype",register:"Create a profile — prototype",offer:"Offer financing — demo",borrow:"Submit a request — demo",
+email:"Email",name:"Display name",country:"Country",profile:"Profile",borrower:"Borrower",lender:"Lender",both:"Both",
+title:"Title",amount:"Indicative amount",currency:"Currency",duration:"Desired duration",description:"Description",
+project:"Briefly describe your project",example:"E.g. 24 months",
+loginInfo:"Real authentication requires a secure server.",
+privacy:"Do not enter any identity documents or banking details in this prototype.",
+notice:"Demo publication only. No real loan or financing is offered or guaranteed.",
+validate:"Submit",cancel:"Cancel"
+},
+de:{
+login:"Anmelden — Prototyp",register:"Profil erstellen — Prototyp",offer:"Finanzierung anbieten — Demo",borrow:"Anfrage einreichen — Demo",
+email:"E-Mail",name:"Anzeigename",country:"Land",profile:"Profil",borrower:"Kreditnehmer",lender:"Kreditgeber",both:"Beide",
+title:"Titel",amount:"Richtbetrag",currency:"Währung",duration:"Gewünschte Laufzeit",description:"Beschreibung",
+project:"Beschreiben Sie kurz Ihr Projekt",example:"Z. B. 24 Monate",
+loginInfo:"Eine echte Authentifizierung erfordert einen sicheren Server.",
+privacy:"Geben Sie in diesem Prototyp keine Ausweisdokumente oder Bankdaten ein.",
+notice:"Nur eine lokale Demo-Veröffentlichung. Es wird kein echtes Darlehen oder keine Finanzierung angeboten oder garantiert.",
+validate:"Bestätigen",cancel:"Abbrechen"
+},
+es:{
+login:"Iniciar sesión — prototipo",register:"Crear un perfil — prototipo",offer:"Ofrecer financiación — demo",borrow:"Presentar una solicitud — demo",
+email:"Correo electrónico",name:"Nombre visible",country:"País",profile:"Perfil",borrower:"Prestatario",lender:"Prestamista",both:"Ambos",
+title:"Título",amount:"Importe indicativo",currency:"Moneda",duration:"Duración deseada",description:"Descripción",
+project:"Describe brevemente tu proyecto",example:"Ej. 24 meses",
+loginInfo:"La autenticación real requiere un servidor seguro.",
+privacy:"No introduzcas documentos de identidad ni datos bancarios en este prototipo.",
+notice:"Solo publicación local de demostración. No se ofrece ni garantiza ningún préstamo o financiación real.",
+validate:"Validar",cancel:"Cancelar"
+}
+};
+
+let x=t[l]||t.fr;
+let title=x[k]||x.login;
+let body="";
+
+if(kind==="login"){
+body=`<label>${x.email}</label><input id="email" type="email" required placeholder="you@example.com"><p class="muted">${x.loginInfo}</p>`;
+}
+else if(kind==="register"){
+body=`<label>${x.name}</label><input id="name" required><label>${x.email}</label><input id="email" type="email" required><label>${x.country}</label><input id="country" required><label>${x.profile}</label><select id="role"><option>${x.borrower}</option><option>${x.lender}</option><option>${x.both}</option></select><p class="muted">${x.privacy}</p>`;
+}
+else{
+body=`<label>${x.title}</label><input id="title" required placeholder="${x.project}"><div class="formgrid"><div><label>${x.country}</label><input id="country" required></div><div><label>${x.amount}</label><input id="amount" type="number" min="1" required></div><div><label>${x.currency}</label><select id="currency"><option>EUR</option><option>USD</option><option>GBP</option></select></div><div><label>${x.duration}</label><input id="duration" required placeholder="${x.example}"></div></div><label>${x.description}</label><textarea id="desc" rows="3"></textarea><p class="muted">${x.notice}</p>`;
+}
+
+document.getElementById("modalroot").innerHTML=`<div class="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="close" onclick="closeModal()">✕</button></div><form onsubmit="submitForm(event,'${kind}')">${body}<div class="actions"><button class="btn" type="submit">${x.validate}</button><button class="btn outline" type="button" onclick="closeModal()">${x.cancel}</button></div></form></div></div>`;
+}
+
 function closeModal(){document.getElementById("modalroot").innerHTML=""}
 function submitForm(e,k){e.preventDefault();let v=id=>document.getElementById(id)?.value||"";if(k==="login"){toast("Connexion non activée dans ce prototype.");closeModal();return}if(k==="register"){let p={name:v("name"),email:v("email"),country:v("country"),role:v("role")};localStorage.setItem("gpl_profile",JSON.stringify(p));toast("Profil de démonstration enregistré sur cet appareil.");closeModal();page("dashboard");return}let x={type:k==="offer"?"Offre illustrative":"Demande illustrative",title:v("title"),country:v("country"),amount:+v("amount"),currency:v("currency"),duration:v("duration"),desc:v("desc"),local:true};data.unshift(x);localStorage.setItem("gpl_demo",JSON.stringify(data));closeModal();toast("Publication de démonstration ajoutée.");page("offers")}
-function dash(){let p=JSON.parse(localStorage.getItem("gpl_profile")||"null");document.getElementById("profile").textContent=p?`${p.name} · ${p.email} · ${p.country} · ${p.role}`:"Aucun profil de démonstration enregistré.";document.getElementById("mine").innerHTML=data.filter(x=>x.local).map(x=>`<p>${safe(x.title)} — ${x.amount} ${safe(x.currency)}</p>`).join("")||"Aucune publication locale."}
+
+function dash(){
+let l=document.getElementById("lang").value;
+let p=JSON.parse(localStorage.getItem("gpl_profile")||"null");
+
+let t={
+fr:{empty:"Aucun profil de démonstration enregistré.",publications:"Aucune publication locale."},
+en:{empty:"No demo profile registered.",publications:"No local listings."},
+de:{empty:"Kein Demo-Profil registriert.",publications:"Keine lokalen Veröffentlichungen."},
+es:{empty:"No hay ningún perfil de demostración registrado.",publications:"No hay publicaciones locales."}
+};
+
+document.getElementById("profile").textContent=p
+?`${p.name} · ${p.email} · ${p.country} · ${p.role}`
+:t[l].empty;
+
+document.getElementById("mine").innerHTML=
+data.filter(x=>x.local).map(x=>`<p>${safe(x.title)} — ${x.amount} ${safe(x.currency)}</p>`).join("")
+||t[l].publications;
+}
+
+
 function applyLanguage(l){
 if(!["fr","en","de","es"].includes(l))l="fr";
+
 document.getElementById("lang").value=l;
 document.documentElement.lang=l;
-document.querySelectorAll("[data-"+l+"]").forEach(el=>el.textContent=el.getAttribute("data-"+l));
+
+document.querySelectorAll("[data-"+l+"]").forEach(el=>{
+el.textContent=el.getAttribute("data-"+l);
+});
+
+document.querySelectorAll("[data-ph-"+l+"]").forEach(el=>{
+el.placeholder=el.getAttribute("data-ph-"+l);
+});
 }
+
 function translatePage(){
 let l=document.getElementById("lang").value;
+
 applyLanguage(l);
 localStorage.setItem("gpl_lang",l);
+
+if(!document.getElementById("offers").classList.contains("hidden"))render();
+
+if(!document.getElementById("dashboard").classList.contains("hidden"))dash();
 }
+
 let savedLang=localStorage.getItem("gpl_lang");
 let browserLang=(navigator.language||"fr").toLowerCase().split("-")[0];
 let initialLang=["fr","en","de","es"].includes(savedLang)
