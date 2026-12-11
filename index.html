@@ -55,8 +55,26 @@
 <div id="list" class="listing"></div>
 </section>
 
-<section id="dashboard" class="hidden"><h2>Mon espace de démonstration</h2><div class="panel"><p id="profile">Aucun profil enregistré.</p><button class="btn" onclick="modal('register')">Créer / modifier mon profil</button></div><div class="panel"><h3>Mes publications</h3><div id="mine"></div></div></section></main>
-<div class="footer"><div class="foot"> <b>GLOBAL PRIVATE LENDING</b><p class="muted" style="color:#cbd5e1">Your Global Partner in Private Lending · Prototype de démonstration · © 2026</p></div></div><div id="modalroot"></div><div id="toastroot"></div>
+
+<section id="dashboard" class="hidden">
+<h2 data-fr="Mon espace de démonstration" data-en="My demo dashboard" data-de="Mein Demo-Bereich" data-es="Mi espacio de demostración">Mon espace de démonstration</h2>
+
+<div class="panel">
+<p id="profile" data-fr="Aucun profil enregistré." data-en="No profile registered." data-de="Kein Profil registriert." data-es="No hay ningún perfil registrado.">Aucun profil enregistré.</p>
+<button class="btn" onclick="modal('register')" data-fr="Créer / modifier mon profil" data-en="Create / edit my profile" data-de="Mein Profil erstellen / bearbeiten" data-es="Crear / editar mi perfil">Créer / modifier mon profil</button>
+</div>
+
+<div class="panel">
+<h3 data-fr="Mes publications" data-en="My listings" data-de="Meine Veröffentlichungen" data-es="Mis publicaciones">Mes publications</h3>
+<div id="mine"></div>
+</div>
+</section>
+</main>
+<div class="footer"><div class="foot"> <b>GLOBAL PRIVATE LENDING</b><p class="muted" style="color:#cbd5e1"
+data-fr="Votre partenaire mondial en financement privé · Prototype de démonstration · © 2026"
+data-en="Your Global Partner in Private Lending · Demo prototype · © 2026"
+data-de="Ihr globaler Partner für private Finanzierungen · Demoversion · © 2026"
+data-es="Su socio global en financiación privada · Prototipo de demostración · © 2026">Votre partenaire mondial en financement privé · Prototype de démonstration · © 2026</p></div></div><div id="modalroot"></div><div id="toastroot"></div>
 <script>
 let data=[{type:"Demande illustrative",title:"Financement pour développement d'activité",country:"France",amount:12000,currency:"EUR",duration:"36 mois",desc:"Exemple fictif pour tester la recherche."},{type:"Offre illustrative",title:"Capacité de financement — exemple",country:"Allemagne",amount:8000,currency:"EUR",duration:"24 mois",desc:"Aucune disponibilité réelle n'est confirmée."},{type:"Demande illustrative",title:"Projet professionnel — exemple",country:"Espagne",amount:5000,currency:"GBP",duration:"18 mois",desc:"Annonce de démonstration."}];
 function page(id){["home","offers","dashboard"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));if(id==="offers")render();if(id==="dashboard")dash();window.scrollTo(0,0)}
